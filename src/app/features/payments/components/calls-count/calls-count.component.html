@@ -1,0 +1,6 @@
+<h5 class ="my-2"> Calls count </h5>
+<form class = "calls-count-form" #callsCountForm = 'ngForm' (ngSubmit)="submitCallsCount(callsCountForm)">
+    <input type="date" name="dateOfCalls" ngModel #dateOfPayments = 'ngModel' class = "form-control inserting-input" required>
+    <input type="number" name = 'numberOfCalls' class = "inserting-input" ngModel #todaysCalls =  'ngModel' placeholder="Calls Count" required >
+    <button type="submit" class = "calls-count-btn" [disabled]="isCallsCountFormInvalid(callsCountForm)"> Store </button>
+</form>

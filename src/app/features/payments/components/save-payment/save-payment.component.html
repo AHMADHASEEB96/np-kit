@@ -1,0 +1,54 @@
+<form class="payment-form" #PaymentForm [formGroup]="paymentForm" (ngSubmit)="submitPayment()">
+    <div class=" payment-form-groups">
+        <h5>Customer type </h5>
+        <div class="form-group customer-types-group payment-options-group">
+            <label class="customer-type-label payment-option-label" *ngFor="let customerType of cusotmerTypes"
+                for="{{customerType.type}}-customer-type"
+                [ngClass]="{'active-option' : isThisCustomerTypeInputChecked(customerType.type)}"
+                (click)="checkIfMobileCustomer(customerType.type)">
+                <input type="radio" class="d-none" formControlName="customerType" value="{{customerType.type}}"
+                    id="{{customerType.type}}-customer-type">
+                <span class="payment-radio-circle"></span>
+                <span> {{customerType.type.toUpperCase()}} </span>
+                <i class="{{customerType.icon}} customer-type-icon-class"></i>
+            </label>
+        </div>
+        <h5 class="my-2"> Payment type </h5>
+        <div class="form-group payment-types-group payment-options-group">
+            <label class="payment-type-label payment-option-label" *ngFor="let paymentType of paymentTypes"
+                for="{{paymentType.name}}-payment-type"
+                [ngClass]="{'active-option' : isThisPaymentTypeInputChecked(paymentType.name)}"
+                (click)="checkIfPPlan(paymentType.name)">
+                <input type="radio" class="d-none" formControlName="paymentType" value="{{paymentType.name}}"
+                    id="{{paymentType.name}}-payment-type">
+                <span class="payment-radio-circle"></span>
+                <span> {{paymentType.name.toUpperCase()}} </span>
+                <i class="{{paymentType.icon}} paymet-type-icon-class"></i>
+            </label>
+        </div>
+
+        <h5 class="my-2"> Payment Method </h5>
+        <div class="form-group payment-methods-group payment-options-group" *ngIf="!isPPlan">
+            <label class="payment-method-label payment-option-label" *ngFor="let paymentMethod of paymentMethods"
+                for="{{paymentMethod.name}}-payment-method"
+                [ngClass]="{'active-option' : isThisPaymentMethodInputChecked(paymentMethod.name), 'd-none': isMobileCustomer && paymentMethod.name == 'check'}">
+                <input type="radio" class="d-none" formControlName="paymentMethod" value="{{paymentMethod.name}}"
+                    id="{{paymentMethod.name}}-payment-method">
+                <!-- <span class = "payment-radio-circle"></span> -->
+                <span> {{paymentMethod.name.toUpperCase()}} </span>
+                <i class="{{paymentMethod.icon}} paymet-method-icon-class"></i>
+            </label>
+        </div>
+
+        <div class="amount-and-save">
+            <div class="form-group">
+                <input type="number" name="" id="payment-amount-input" class="payment-amount-input inserting-input"
+                    formControlName="paymentAmount" [ngClass]="{'is-invalid' : validateControl('paymentAmount')}"
+                    placeholder="Amount" [readOnly]="isPPlan">
+            </div>
+            <button type="submit" class="my-1" [disabled]="isFormInvalid() && !isPPlan"> SAVE </button>
+        </div>
+    </div>
+
+</form>
+<hr class="my-2">

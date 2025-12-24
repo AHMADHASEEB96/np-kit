@@ -1,0 +1,83 @@
+/*        .payment {
+           width: 100%;
+           min-height: 50px;
+           background-color: var(--card-background);
+           padding: var(--card-padding);
+           display: flex;
+           //    align-items: center;
+           //    justify-content: space-between;
+           gap: 10px;
+
+           .amount-holder {
+               //    margin: auto;
+               display: flex;
+               justify-content: start;
+               align-items: center;
+           }
+
+           .payment-details {
+               .payment-date {
+                   font-size: 14px;
+               }
+               .payment-small-cards-details {
+                   display: flex;
+                   gap: 3px;
+
+                   small {
+                       padding: 1px 7px;
+                       border-radius: 5px;
+                       -webkit-border-radius: 5px;
+                       -moz-border-radius: 5px;
+                       -ms-border-radius: 5px;
+                       -o-border-radius: 5px;
+                       color: white;
+                       font-size: 12px;
+                   }
+               }
+           }
+
+           .payment-actions {
+               margin-left: auto;
+               display: flex;
+               flex-direction: column;
+               gap: 5px;
+           }
+
+
+
+       } */
+
+       .payment-card {
+      
+        .payment-type {
+            border: 1px solid black;
+            padding: 20px;
+            font-weight: bold;
+            height: 100%;
+            max-width: 100px;
+        }
+        .other-payment-details {
+            flex: 1;
+            .amount-and-actions {
+display: flex;
+align-items: center;
+justify-content: space-between;
+.amount {
+   
+}
+.actions {
+    display: flex ;
+    align-items: center;
+    gap: 10px;
+    & i {
+        cursor: pointer;
+    }
+}
+            }
+            .time-and-method {
+                display: flex;
+align-items: center;
+justify-content: space-between;
+            }
+        }
+       }

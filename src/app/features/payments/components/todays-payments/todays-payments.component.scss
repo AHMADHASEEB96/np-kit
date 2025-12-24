@@ -1,0 +1,27 @@
+.list-header {
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}   
+.collections-filters {
+    display:  flex;
+    align-items: center;
+    justify-content: start;
+    gap: 10px;
+    .filter {
+padding: 6px;
+border: 1px solid black;
+border-radius: 5px;
+&:hover {
+background-color: black;
+color: white;
+cursor: pointer;
+}
+    }
+}
+.collection-wrapper {
+    overflow: auto;
+    max-height: 90vh;
+
+}

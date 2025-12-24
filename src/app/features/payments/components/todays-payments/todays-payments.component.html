@@ -1,0 +1,32 @@
+<div class="payment-cards-holder">
+    <div class="collections-filters">
+        <span class="filter" (click)="getTodaysCollections()"> Today's</span>
+        <span class="filter" (click)="getAllCollections()"> All </span>
+    </div>
+    <section class="payment-plans-section">
+        <div class="payment-plans-header list-header">
+            <h6 class="my-2"> Payment Plans </h6>
+            <span> {{paymentPlansCount}}</span>
+        </div>
+        <app-spinner *ngIf="!isPPDataReceived" />
+        <div class="collection-wrapper">
+            <app-payment-plan-card *ngFor="let paymentPlan of paymentPlans" [receivedPaymentPlan]="paymentPlan" />
+            <p *ngIf="!paymentPlans?.length && isPPDataReceived"> No payment plans yet </p>
+
+        </div>
+    </section>
+    <section class="payments-section">
+        <div class="todays-payments-header list-header">
+            <h6 class="my-2"> Payments </h6>
+            <span> {{totalPaymntsAmount | currency}}</span>
+            <span> Total Today: {{paymentsCount}} Mobile: {{mobilePmtsCount}} Residential : {{residentialPmtsCount}}
+            </span>
+        </div>
+        <app-spinner *ngIf="!isPaymentsDataReceived" />
+        <div class="payments-wrapper collection-wrapper">
+            <app-payment-card *ngFor="let payment of payments" [receivedPayment]="payment"></app-payment-card>
+            <p *ngIf="!payments?.length && isPaymentsDataReceived"> No payments yet </p>
+
+        </div>
+    </section>
+</div>

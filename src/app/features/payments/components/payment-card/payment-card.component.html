@@ -1,0 +1,19 @@
+<div class="payment-card">
+    <p class="payment-type">
+        {{getCustomerType() + '-' + paymentDetails.paymentType.toUpperCase()}}
+    </p>
+    <div class="other-payment-details">
+        <div class="amount-and-actions mb-2">
+            <h4 class="amount"> {{paymentDetails.paymentAmount | currency : ''}} </h4>
+            <div class="actions">
+                <i class="fa-solid fa-square-pen"></i>
+                <i class="fa-solid fa-trash-can clickable" (click)="deletePayment()"></i>
+
+            </div>
+        </div>
+        <div class="time-and-method">
+            <span> {{paymentDetails.paymentTime.toMillis() | date : 'medium'}} </span>
+            <span> {{paymentDetails.paymentMethod?.toUpperCase()}} </span>
+        </div>
+    </div>
+</div>

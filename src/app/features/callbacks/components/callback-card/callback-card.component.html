@@ -1,0 +1,39 @@
+<div class="callback-card my-card">
+    <div class="name-and-phone">
+        <h5> Mathew charlie </h5>
+        <div class="phone-number-holder ">
+            <div>
+                <i class="fa-solid fa-square-phone"></i>
+                <span class="phone-number ms-2" title="Copy" s>888-4555-013</span>
+            </div>
+        </div>
+    </div>
+    <div class="account-number mb-2">
+        <i class="fa-solid fa-hashtag"></i>
+        <span title="Copy">07801-69945-04</span>
+    </div>
+    <div class="countdown-and-status">
+        <div class="callback-date">
+            {{callbackDate | date : 'long'}}
+        </div>
+        <div class="callback-countdown d-flex gap-2 text-danger fw-bold">
+            <div class="countdown-days-holder"> <span class="days-value">2</span> days</div>
+            <div class="countdown-hrs-holder"><span class="hours-value">12</span>hrs</div>
+            <div class="countdown-mins-holder"><span class="minutes-value">7</span>mins</div>
+            <div class="countdown-scnds-holder"><span class="seconds-value">32</span>scnds</div>
+        </div>
+    </div>
+    <hr>
+    <div class="callback-note">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Perspiciatis magni
+        saepe consectetur nemo reprehenderit, ore!</div>
+    <div class="callback-actions">
+        <span class="callback-action-item bg-success text-light" [title]="' Callback Done'"><i
+                class="fa-solid fa-calendar-check"></i></span>
+        <span class="callback-action-item bg-warning " [title]="'Edit callback'"><i
+                class="fa-regular fa-pen-to-square"></i></span>
+        <span class="callback-action-item bg-danger text-light" [title]="'Cancel callback'"><i
+                class="fa-regular fa-calendar-xmark"></i></span>
+        <span class="callback-action-item"></span>
+        <span class="callback-action-item"></span>
+    </div>
+</div>

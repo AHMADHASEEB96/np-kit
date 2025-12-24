@@ -1,0 +1,12 @@
+.payment-card   {
+    padding: 15px 10px ;
+    border: 1px solid black;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    &:hover {
+        // border: 1px solid royalblue;
+        margin: 10px;
+    }
+}

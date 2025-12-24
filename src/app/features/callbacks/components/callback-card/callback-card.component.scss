@@ -1,0 +1,46 @@
+ .callback-card {
+     width: 100%;
+     min-height: 136px;
+     margin-bottom: 10px;
+     background-color: var(--card-background);
+
+
+     padding: var(--card-padding);
+
+     &:hover {
+         box-shadow: none;
+     }
+
+     .name-and-phone {
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         gap: 12px;
+     }
+
+     .callback-note {
+         height: 100px;
+         overflow-y: auto;
+     }
+
+     .callback-actions {
+         display: flex;
+         gap: 10px;
+
+         .callback-action-item {
+             padding: 3px 15px;
+             font-size: 20px;
+             cursor: pointer;
+
+             &:hover {
+                 outline: 1px solid var(--revealing-color);
+             }
+
+             border-radius: 5px;
+             -webkit-border-radius: 5px;
+             -moz-border-radius: 5px;
+             -ms-border-radius: 5px;
+             -o-border-radius: 5px;
+         }
+     }
+ }

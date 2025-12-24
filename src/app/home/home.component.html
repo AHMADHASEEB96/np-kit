@@ -1,0 +1,76 @@
+<section class="tracker">
+    <div class="payments-holder under-developme d-none">
+        <div class="under-development-mar">
+            <!-- <i class="fa-solid fa-hammer"></i> -->
+        </div>
+        <div class="quick-payments-statistics">
+
+        </div>
+        <h6 class="mb-2"> Payments </h6>
+    </div>
+
+    <div class="main-tracker-section">
+        <div class="payment-form-holder">
+            <app-save-payment />
+        </div>
+        <div class="customer-appreciation-credit-holder">
+            <app-customer-appreciation-credit />
+        </div>
+        <div class="calls-count-holder">
+            <app-calls-count />
+        </div>
+        <app-todays-payments />
+    </div>
+    <div class="callback-tracker d-none">
+        <div class="active-callbacks-holder">
+            <h6> Active callbacks </h6>
+            <!-- Open a callback -->
+            <div class="schedule-callback-button text-center pointer" title="Schedule a callback"
+                (click)="isSchedulingCB = !isSchedulingCB">
+                <i class="fa-regular fa-calendar-plus"></i>
+            </div>
+            <!--  Schedule a callback -->
+            <form action="" class="new-callback-form  my-card mb-2" [formGroup]="newCallbackForm"
+                [ngStyle]="{'height' : isSchedulingCB ? '500px' : '0', 'padding' : isSchedulingCB ? '10px' : '0 ' }"
+                (ngSubmit)="scheduleCb()">
+                <div class="form-group mb-2">
+                    <label for="" class="">Best callback#</label>
+                    <input type="text" class="form-control" formControlName="BCBNumber"
+                        [ngClass]="{'is-invalid' : isControlValid('BCBNumber')}">
+                    <div class="validation-div"></div>
+                </div>
+                <div class="form-group mb-2">
+                    <label for="" class="">Customer Name</label>
+                    <input type="text" class="form-control" formControlName="cbCustomerName"
+                        [ngClass]="{'is-invalid' : isControlValid('cbCustomerName')}">
+                    <div class="validation-div"></div>
+                </div>
+                <div class="form-group mb-1">
+                    <label for="" class="">Account#</label>
+                    <input type="text" class="form-control" formControlName="cbAccNumber"
+                        [ngClass]="{'is-invalid' : isControlValid('cbAccNumber')}">
+                    <div class="validation-div"></div>
+                </div>
+                <div class="form-group mb-2">
+                    <label for=""> Note </label>
+                    <textarea name="" id="" class="form-control" formControlName='cbNote'></textarea>
+                </div>
+                <div class="callback-date d-flex gap-1">
+                    <input type="date" class="form-control" formControlName="cdDate">
+                    <input type="time" name="" id="" class="form-control" formControlName="cdTime">
+                </div>
+                <hr class="my-2">
+                <div class="callback-options my-2 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary"> Schedule </button>
+                    <button type="submit" class="btn btn-danger"> Disregard </button>
+                </div>
+            </form>
+            <app-callback-card> </app-callback-card>
+
+
+        </div>
+
+
+
+    </div>
+</section>

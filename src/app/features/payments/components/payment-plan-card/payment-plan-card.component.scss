@@ -1,0 +1,35 @@
+
+.payment-card {
+      
+    .payment-type {
+        border: 1px solid black;
+        padding: 20px;
+        font-weight: bold;
+        height: 100%;
+        max-width: 100px;
+    }
+    .other-payment-details {
+        flex: 1;
+        .amount-and-actions {
+display: flex;
+align-items: center;
+justify-content: space-between;
+.amount {
+
+}
+.actions {
+display: flex ;
+align-items: center;
+gap: 10px;
+& i {
+    cursor: pointer;
+}
+}
+        }
+        .time-and-method {
+            display: flex;
+align-items: center;
+justify-content: space-between;
+        }
+    }
+   }

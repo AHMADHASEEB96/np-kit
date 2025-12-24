@@ -1,0 +1,25 @@
+<section class="customer-appreciation-credit">
+    <div class="apply-credit">
+        <form #creditForm="ngForm" class="apply-credit-form" (ngSubmit)="addCredit(creditForm)">
+            <h5 class='my-2'> Customer appreciation credit </h5>
+            <!-- <label for="credit-amount"> Credit Amount </label> -->
+
+            <select name="creditAmount" #creditAmount="ngModel" ngModel id="credit-amount" class="inserting-input"
+                required>
+                <option value="10">10</option>
+                <option value="15">15</option>
+                <option value="-10">-10</option>
+                <option value="-15">-15</option>
+            </select>
+            <button type="submit" class="m-2" [disabled]="!creditAmount.touched || creditAmount.invalid"> Add credit
+            </button>
+
+        </form>
+
+    </div>
+    <div class="showCustomerAppreciationCreditDetails">
+        <p> Applied credit <small> {{summationCustomerAppreciationCredits}}</small></p>
+    </div>
+</section>
+<!-- Use the same kabab-case naming convention for both attributes, id and class, but the name attribute should match the interface property name which will be CamelCase.
+ you can not use hyphaned names for typescript variables -->

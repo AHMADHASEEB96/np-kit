@@ -1,0 +1,15 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+// Components
+import { HistoryComponent } from './components/history/history.component';
+
+
+
+@NgModule({
+  declarations: [HistoryComponent],
+  imports: [
+    CommonModule
+  ],
+  exports : [HistoryComponent]
+})
+export class HistoryModule { }
